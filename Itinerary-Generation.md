@@ -60,7 +60,7 @@ LLM이 존재하지 않는 장소를 지어내지 않도록, **후보 목록 안
 
 | 규칙 | 내용 |
 | --- | --- |
-| **역할** | 동행자들의 서로 다른 취향을 조율하는 일본 여행 플래너. 한 사람에게 치우치지 않고, 인기순이 아닌 **모두의 예상 만족도** 기준으로 고릅니다. |
+| **역할** | 동행자들의 서로 다른 취향을 조율하는 일본 여행 플래너.<br/>한 사람에게 치우치지 않고, 인기순이 아닌 **모두의 예상 만족도** 기준으로 고릅니다. |
 | **장소 선택** | 후보 목록의 `id`로만 고르고, 같은 장소를 여러 번 넣지 않습니다. |
 | **취향 일치** | 그 장소에 가는 사람 전원이 고른 컨셉이 장소의 `concepts`에 있어야 합니다. |
 | **하루 일정 수** | 여행 템포(`tempo`)에 따라 정합니다 (아래 3.3 표). |
@@ -80,7 +80,7 @@ LLM이 존재하지 않는 장소를 지어내지 않도록, **후보 목록 안
 | `destination`, `city` | 여행 국가·도시 |
 | `dates` | `startDate`부터 `endDate`까지의 날짜 목록 |
 | `participants` | 참여자별 `id`, `name`, 고른 소분류(`concepts`), 숙소 선호(`lodging`) |
-| `comparison` | [[동행자 취향 비교|Preference-Comparison]] 결과 (참여자 2명 이상일 때) |
+| `comparison` | [[동행자 취향 비교\|Preference-Comparison]] 결과 (참여자 2명 이상일 때) |
 | `places` | 장소 후보 (`id`, `name`, `area`, `concepts`, `durationMin`) |
 | `special_requests` | 사용자 추가 요청 (있을 때만) |
 
@@ -97,7 +97,7 @@ LLM이 존재하지 않는 장소를 지어내지 않도록, **후보 목록 안
 | `mode` | 사용 조건 | 필수 필드 | 장소 취향 검사 대상 |
 | --- | --- | --- | --- |
 | `common` | 공통 컨셉(`comparison.common`)의 장소. 공통 컨셉이 없거나 다 썼으면 `alternate`를 씁니다. | `place` | 참여자 전원 |
-| `alternate` | 차이 컨셉 중 `alternate`를 먼저 쓰고, `separate` 한도를 넘는 `separate` 컨셉도 쓸 수 있습니다. 하루 안에서 사람별로 고르게 번갈아 나오게 합니다. | `place`, `picked_by` | `picked_by` 전원 |
+| `alternate` | 차이 컨셉 중 `alternate`를 먼저 쓰고, `separate` 한도를 넘는 `separate` 컨셉도 쓸 수 있습니다.<br/>하루 안에서 사람별로 고르게 번갈아 나오게 합니다. | `place`, `picked_by` | `picked_by` 전원 |
 | `separate` | 차이 컨셉 중 `separate`인 것. 같은 시간대에 그룹별로 다른 장소에 갑니다. | `separate` (2개 그룹 이상) | 각 그룹원 전원 |
 
 - 하루 `separate` 항목 수는 `options.maxSeparateBlocksPerDay`(기본 1)를 넘을 수 없습니다.
