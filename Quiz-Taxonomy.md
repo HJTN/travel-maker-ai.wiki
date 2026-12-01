@@ -1,12 +1,14 @@
 # Quiz & Taxonomy
 
-이 문서는 S03 사진 퀴즈의 문항·선택지 키, 여행 컨셉 분류 체계(대분류·중분류·소분류), 그리고 퀴즈 응답을 일정 생성용 취향 프로필로 변환하는 규칙(`quiz.py`, `taxonomy.py`)을 정리합니다.
+이 문서는 S03 사진 퀴즈의 문항·선택지 키, 여행 컨셉 분류 체계(대분류·중분류·소분류),<br/>
+그리고 퀴즈 응답을 일정 생성용 취향 프로필로 변환하는 규칙(`quiz.py`, `taxonomy.py`)을 정리합니다.
 
 > 취향 프로필은 **일정 생성 내부에서만** 쓰이며, S04(취향 분석 결과) 화면용 API는 없습니다.
 
 ## 1. 컨셉 분류 체계 (`taxonomy.py`)
 
-컨셉 분류의 원본은 `docs/core-documents/travel-concept-quiz-class.xlsx`의 **'컨셉 분류'** 시트입니다. `tests/test_quiz.py`의 `test_taxonomy_matches_xlsx`가 코드와 엑셀이 일치하는지 검사합니다.
+컨셉 분류의 원본은 `docs/core-documents/travel-concept-quiz-class.xlsx`의 **'컨셉 분류'** 시트입니다.<br/>
+`tests/test_quiz.py`의 `test_taxonomy_matches_xlsx`에서 코드와 엑셀이 일치하는지 검사합니다.
 
 - **대분류 (4개)**: `관광`, `미식`, `휴식`, `체험`
 - **소분류 (28개)**: 각 퀴즈 선택지가 대응하는 단위이며, 장소 후보 데이터의 `concepts`도 같은 소분류 이름을 씁니다.
@@ -32,7 +34,8 @@
 
 ## 2. 퀴즈 문항 및 선택지 기준표 (`quizVersion: "v1.0"`)
 
-문항·선택지 키는 [Backend Wiki API-Spec](https://github.com/jungminmobile/travelMakerBE/wiki/API-Spec)의 **퀴즈 문항 및 선택지 기준표 (quiz_version v1.0)**와 동일합니다. `tests/test_quiz.py`의 `test_quiz_keys_match_be_spec`가 키 일치 여부를 검사합니다. 문항 순서는 화면 노출 순서입니다.
+문항·선택지 키는 [Backend Wiki API-Spec](https://github.com/jungminmobile/travelMakerBE/wiki/API-Spec)의 <b>퀴즈 문항 및 선택지 기준표 (quiz_version v1.0)</b>와 동일합니다.<br/>
+`tests/test_quiz.py`의 `test_quiz_keys_match_be_spec`가 키 일치 여부를 검사합니다. 문항 순서는 화면 노출 순서입니다.
 
 | 문항 키 | 선택지 키 | 선택지 라벨 | 대응 소분류 |
 | --- | --- | --- | --- |
