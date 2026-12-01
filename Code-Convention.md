@@ -1,6 +1,7 @@
 # Code Convention
 
-이 문서는 AI 파트(`travel_ai/`, `tests/`)의 Python 코딩 규칙과 커밋·PR 규칙을 정리합니다. 새 코드는 이 규칙과 주변 코드를 따릅니다.
+이 문서는 AI 파트(`travel_ai/`, `tests/`)의 Python 코딩 규칙과 커밋·PR 규칙을 정리합니다.<br/>
+새 코드는 이 규칙과 주변 코드를 따릅니다.
 
 > 규칙과 기존 코드가 어긋나면 임의로 고치지 않고 먼저 팀에 알립니다.
 
@@ -9,7 +10,7 @@
 - 주석, docstring, 에러 메시지, 프롬프트는 **한국어**로 작성합니다. 식별자는 영어로 작성합니다.
 - 모든 모듈은 첫 줄에 docstring을 둡니다. 모듈이 하는 일과 흐름을 쓰고, 관련 화면이 있으면 화면 ID(S01~S17)를 씁니다.
   - 예: `"""동행자 취향 비교 (S08 이후, 일정 생성 전 단계)."""`
-- 주석은 "무엇"보다 **"왜"**를 씁니다. 코드만 보고 알 수 없는 제약·근거(프론트 관례, 화면 시안, LLM 특성 등)를 남깁니다.
+- 주석은 "무엇"보다 <b>"왜"</b>를 씁니다. 코드만 보고 알 수 없는 제약·근거(프론트 관례, 화면 시안, LLM 특성 등)를 남깁니다.
 - 함수 docstring은 인자 형식이나 예외 조건처럼 시그니처로 드러나지 않는 것만 짧게 씁니다.
   - 예: `"""profiles: {참여자 id: build_profile 결과}. 참여자는 2명 이상."""`
 
@@ -38,21 +39,24 @@
 - **입출력 경계(API 요청·응답, LLM 출력)는 Pydantic v2 모델**로 정의합니다 (`schemas.py`).
   - Python 속성은 snake_case로 쓰고, JSON 키는 BE `AiItineraryRequest`·`AiItineraryResponse`와 같은 camelCase로 맞춥니다.
   - 요청 모델은 `_Input`을 상속합니다. camelCase 키만 받고(`alias_generator=to_camel`), 모르는 키는 거부합니다(`extra="forbid"`).
-  - 응답 모델은 `_Output`을 상속합니다. 내보낼 때만 camelCase 키가 됩니다(`serialization_alias`). LLM 출력 검증과 프롬프트 스키마는 snake_case 그대로입니다.
+  - 응답 모델은 `_Output`을 상속합니다. 내보낼 때만 camelCase 키가 됩니다(`serialization_alias`).
+    - LLM 출력 검증과 프롬프트 스키마는 snake_case 그대로입니다.
   - 선택지가 정해진 값은 `Literal`로 정의하고, 문자열은 FE 화면 라벨과 같게 맞춥니다.
-- 모듈 내부 중간 결과(취향 프로필, 비교 결과 등)는 일반 `dict`/`list`로 둡니다. 필요해지기 전에 클래스로 만들지 않습니다.
+- 모듈 내부 중간 결과(취향 프로필, 비교 결과 등)는 일반 `dict`/`list`로 둡니다. 필요 전에는 클래스로 만들지 않습니다.
 - 파일을 읽고 쓸 때는 항상 `encoding="utf-8"`, JSON 덤프는 `ensure_ascii=False`를 씁니다.
 
 ## 5. 에러 처리
 
 - 잘못된 입력·규칙 위반은 한국어 메시지와 함께 `ValueError`를 던집니다.
 - 화면 분기와 연결되는 실패는 전용 예외 클래스로 만들고 docstring에 화면을 적습니다 (예: `ItineraryGenerationError` → S09).
-- API 에러 응답은 `ErrorResponse`(`code`, `message`, `retryable`) 포맷을 따릅니다. 새 에러 코드를 추가하면 README와 [[AI API 명세서|API-Spec]]의 응답 표도 함께 갱신합니다.
+- API 에러 응답은 `ErrorResponse`(`code`, `message`, `retryable`) 포맷을 따릅니다.
+  - 새 에러 코드를 추가하면 README와 [[AI API 명세서|API-Spec]]의 응답 표도 함께 갱신합니다.
 - 처리할 수 없는 예외를 넓게 잡아 삼키지 않습니다.
 
 ## 6. LLM
 
-- LLM 객체는 함수 인자로 주입받습니다 (`await generate_itinerary(request, llm)`, API에서는 `Depends(get_llm)`). 테스트에서 가짜 LLM으로 바꿀 수 있게 하기 위해서입니다.
+- LLM 객체는 함수 인자로 주입받습니다 (`await generate_itinerary(request, llm)`, API에서는 `Depends(get_llm)`).
+  - 테스트에서 가짜 LLM으로 바꿀 수 있게 하기 위해서입니다.
 - 모델 이름은 `GEMINI_MODEL` 환경변수로 받고, 비밀 값은 `.env`에만 둡니다.
 - LLM 출력은 그대로 믿지 않습니다. Pydantic 검증 + 규칙 검사 후, 문제를 LLM에 돌려주며 재시도합니다.
 - 장소 등 사실 데이터는 LLM이 지어내지 않게 후보 id로만 고르게 하고, 실제 값은 데이터에서 덮어씁니다.
@@ -60,14 +64,17 @@
 ## 7. 테스트
 
 - pytest를 사용하며, `tests/test_<모듈>.py`에 `test_<동작>` 형태의 평범한 함수로 작성합니다. 클래스로 묶지 않습니다.
-- 테스트는 API 키·네트워크 없이 돌아야 합니다. LLM은 가짜 객체(`ainvoke(messages)`를 가진 클래스)로 대체합니다.
+- 테스트는 API 키·네트워크 없이 돌아야 합니다.
+  - LLM은 가짜 객체(`ainvoke(messages)`를 가진 클래스)로 대체합니다.
 - 준비 → 빈 줄 → `assert` 순서로 쓰고, 기대값은 가능하면 전체 값을 비교합니다.
 - 실행: `python -X utf8 -m pytest -q`. 코드를 바꾸면 커밋 전에 전체 테스트를 실행합니다.
 
 ## 8. 형식
 
 - 들여쓰기 4칸, 문자열은 큰따옴표를 씁니다.
-- 포매터·린터는 아직 정하지 않았습니다. 도입하려면 먼저 팀에 확인받습니다. 관련 없는 줄의 형식만 바꾸는 수정은 하지 않습니다.
+- 포매터·린터는 아직 정하지 않았습니다.
+  - 도입하려면 먼저 팀과 의논합니다.
+  - 관련 없는 줄의 형식만 바꾸는 수정은 하지 않습니다.
 
 ## 9. 커밋 및 PR 규칙
 
