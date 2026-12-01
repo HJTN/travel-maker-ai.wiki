@@ -8,7 +8,7 @@ AI 서버는 사용자(FE)와 직접 통신하지 않고, **BE만 호출하는 �
 
 ```mermaid
 graph LR
-  fe["Frontend (React)"]
+  fe["Frontend (React, Vercel)"]
   be["Backend (Spring Boot, Cloud Run)"]
   ai["AI Server (FastAPI, Cloud Run 비공개)"]
   gemini["Google Gemini API"]
