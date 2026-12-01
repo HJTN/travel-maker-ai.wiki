@@ -1,4 +1,3 @@
-# Architecture
 
 이 문서는 Travel Maker AI 서버의 전체 구조, 모듈 구성, 기술 스택 및 BE와의 연동 방식을 정리합니다.
 
