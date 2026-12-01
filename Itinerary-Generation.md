@@ -1,4 +1,3 @@
-# Itinerary Generation
 
 이 문서는 LangChain + Gemini 기반 일정 생성 플로우(`generator.py`)의 프롬프트 구성, 공통·분리·번갈아 일정 규칙, 장소 후보 데이터(`places.py`), 출력 검증 및 재시도 방식을 정리합니다.
 
