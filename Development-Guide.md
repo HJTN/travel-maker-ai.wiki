@@ -1,4 +1,3 @@
-# Development Guide
 
 이 문서는 AI 서버(`travel-maker-ai`)를 로컬에서 개발하기 위한 가상환경 구성, 환경변수 설정, 테스트 및 서버 실행 방법을 정리합니다.
 
