@@ -9,25 +9,31 @@
 - **Base URL**: Cloud Run 서비스 URL (BE에 별도 전달)
 - **Content-Type**: `application/json`
 - **인증 방식**: Google ID Token (`Authorization: Bearer <id_token>`, audience = 서비스 URL)
-  - Cloud Run 비공개 서비스로 배포되며, `roles/run.invoker` 권한을 받은 BE 서비스 계정만 호출할 수 있습니다. 토큰 없이 호출하면 `403`을 반환합니다.
+  - Cloud Run 비공개 서비스로 배포되며, `roles/run.invoker` 권한을 받은 BE 서비스 계정만 호출할 수 있습니다.
+  - 토큰 없이 호출하면 `403`을 반환합니다.
 - **상태 저장**: 없음 (Stateless). 일정 저장은 BE가 담당합니다.
 - **API 문서 (로컬)**: `http://localhost:8000/docs` (FastAPI Swagger UI)
 
 ### 1.2 키 네이밍 규칙
 
-- 요청·응답 JSON 키는 BE `AiItineraryRequest`·`AiItineraryResponse`와 같은 **camelCase**입니다. (`startDate`, `quizSelections`, `endTime`, `pickedBy`, `participantIds` 등)
-- 요청에 **snake_case 키나 모르는 키**가 있으면 `422`를 반환합니다. 오타가 조용히 기본값으로 처리되는 것을 막기 위해서입니다.
-- 응답에서 값이 `null`인 필드는 생략됩니다. (`response_model_exclude_none=True`)
+- 요청·응답 JSON 키는 BE `AiItineraryRequest`·`AiItineraryResponse`와 같은 **camelCase**입니다.
+  - `startDate`, `quizSelections`, `endTime`, `pickedBy`, `participantIds` 등
+- 요청에 **snake_case 키나 모르는 키**가 있으면 `422`를 반환합니다.
+  - 오타가 조용히 기본값으로 처리되는 것을 막기 위해서입니다.
+- 응답에서 값이 `null`인 필드는 생략됩니다.
+  - `response_model_exclude_none=True`
 
 ### 1.3 표준 HTTP 상태 코드
 
-- `200 OK`: 일정 생성 성공
-- `400 Bad Request`: 지원하지 않는 도시 (`UNSUPPORTED_CITY`)
-- `403 Forbidden`: ID 토큰 없음 또는 호출 권한 없음 (Cloud Run 단에서 차단)
-- `422 Unprocessable Entity`: 요청 형식 오류 (FastAPI 기본 포맷)
-- `500 Internal Server Error`: API 키 등 설정 문제 (`LLM_ERROR`)
-- `502 Bad Gateway`: AI가 3번 시도해도 규칙에 맞는 일정을 못 만듦 (`GENERATION_FAILED`)
-- `503 Service Unavailable`: Gemini 과부하·한도 초과·타임아웃 (`LLM_UNAVAILABLE`)
+| HTTP 상태 코드 | 내용 | 비고 |
+| :---: | :--- | :--- |
+| `200 OK` | 일정 생성 성공 | - |
+| `400 Bad Request` | 지원하지 않는 도시 | `UNSUPPORTED_CITY` |
+| `403 Forbidden` | ID 토큰 없음 또는 호출 권한 없음 | Cloud Run 단에서 차단 |
+| `422 Unprocessable Entity` | 요청 형식 오류 | FastAPI 기본 포맷 |
+| `500 Internal Server Error` | API 키 등 설정 문제 | `LLM_ERROR` |
+| `502 Bad Gateway` | AI가 3번 시도해도 규칙에 맞는 일정을 못 만듦 | `GENERATION_FAILED` |
+| `503 Service Unavailable` | Gemini 과부하·한도 초과·타임아웃 | `LLM_UNAVAILABLE` |
 
 ### 1.4 에러 응답 포맷 (`ErrorResponse`)
 
