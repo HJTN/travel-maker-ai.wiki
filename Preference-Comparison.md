@@ -94,7 +94,8 @@ graph TB
 
 ## 4. 일정 생성과의 연결
 
-비교 결과는 프롬프트의 `comparison` 필드로 LLM에 전달되며, LLM은 이 결과를 근거로 각 일정 항목의 `mode`를 정합니다. 자세한 규칙은 [[LangChain 일정 생성|Itinerary-Generation]]을 참고하세요.
+비교 결과는 프롬프트의 `comparison` 필드로 LLM에 전달되며, LLM은 이 결과를 근거로 각 일정 항목의 `mode`를 정합니다.<br/>
+자세한 규칙은 [[LangChain 일정 생성|Itinerary-Generation]]을 참고하세요.
 
 ## 5. 참고 문서
 
