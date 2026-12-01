@@ -6,7 +6,8 @@
 
 ## 1. 배포 아키텍처
 
-AI 서버는 BE만 호출하는 서버 간 API라서 **비공개(`--no-allow-unauthenticated`)** Cloud Run 서비스로 배포합니다. 현재는 CI/CD 없이 `gcloud run deploy --source`로 수동 배포합니다.
+AI 서버는 BE만 호출하는 서버 간 API라서 **비공개(`--no-allow-unauthenticated`)** Cloud Run 서비스로 배포합니다.<br/>
+현재는 CI/CD 없이 `gcloud run deploy --source`로 수동 배포합니다.
 
 ```mermaid
 graph TB
