@@ -233,10 +233,10 @@
 | --- | --- | --- |
 | **측정 응답 시간** | 약 29초 | 2026-11-30, Cloud Run 배포본, 도쿄 3일·2명, 1회 측정 |
 | **LLM 호출 1회 상한** | 60초 | `ChatGoogleGenerativeAI(timeout=60)` |
-| **규칙 위반 재시도** | 최대 3회 | [[LangChain 일정 생성|Itinerary-Generation]] 참고 |
+| **규칙 위반 재시도** | 최대 3회 | [[LangChain 일정 생성\|Itinerary-Generation]] 참고 |
 | **서버 전체 상한** | 170초 | 초과 시 `503 LLM_UNAVAILABLE` |
 | **BE 권장 타임아웃** | 180초 | 서버 상한보다 크게 잡아야 BE가 S09용 에러 응답을 받을 수 있습니다 |
-| **Cloud Run 요청 타임아웃** | 300초 | [[Cloud Run 배포|Deployment]] 참고 |
+| **Cloud Run 요청 타임아웃** | 300초 | [[Cloud Run 배포\|Deployment]] 참고 |
 
 > 재시도가 겹치면 60초 이상 걸릴 수 있으므로 BE의 AI 서버 읽기 타임아웃은 **180초**를 유지해 주세요.
 
