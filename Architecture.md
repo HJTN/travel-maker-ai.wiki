@@ -72,13 +72,13 @@ travel-maker-ai/
 
 | 모듈 | 역할 | 상세 문서 |
 | --- | --- | --- |
-| `schemas.py` | 요청·응답 Pydantic 모델, camelCase 변환, 입력 검증 | [[AI API 명세서|API-Spec]] |
-| `taxonomy.py` | 컨셉 소분류 → (대분류, 중분류) 매핑 | [[취향 퀴즈 및 컨셉 분류|Quiz-Taxonomy]] |
-| `quiz.py` | 퀴즈 문항·선택지 키 정의, 취향 프로필 생성 | [[취향 퀴즈 및 컨셉 분류|Quiz-Taxonomy]] |
-| `compare.py` | 일치도, 공통·차이 컨셉, 대분류별 선호 차이 계산 | [[동행자 취향 비교|Preference-Comparison]] |
-| `places.py` | 도시별 장소 후보 JSON 로드 | [[LangChain 일정 생성|Itinerary-Generation]] |
-| `generator.py` | 프롬프트 구성, LLM 호출, 규칙 검증, 재시도 | [[LangChain 일정 생성|Itinerary-Generation]] |
-| `api.py` | HTTP 엔드포인트, 타임아웃, 에러 코드 매핑 | [[AI API 명세서|API-Spec]] |
+| `schemas.py` | 요청·응답 Pydantic 모델, camelCase 변환, 입력 검증 | [[AI API 명세서\|API-Spec]] |
+| `taxonomy.py` | 컨셉 소분류 → (대분류, 중분류) 매핑 | [[취향 퀴즈 및 컨셉 분류\|Quiz-Taxonomy]] |
+| `quiz.py` | 퀴즈 문항·선택지 키 정의, 취향 프로필 생성 | [[취향 퀴즈 및 컨셉 분류\|Quiz-Taxonomy]] |
+| `compare.py` | 일치도, 공통·차이 컨셉, 대분류별 선호 차이 계산 | [[동행자 취향 비교\|Preference-Comparison]] |
+| `places.py` | 도시별 장소 후보 JSON 로드 | [[LangChain 일정 생성\|Itinerary-Generation]] |
+| `generator.py` | 프롬프트 구성, LLM 호출, 규칙 검증, 재시도 | [[LangChain 일정 생성\|Itinerary-Generation]] |
+| `api.py` | HTTP 엔드포인트, 타임아웃, 에러 코드 매핑 | [[AI API 명세서\|API-Spec]] |
 
 ## 4. 기술 스택
 
