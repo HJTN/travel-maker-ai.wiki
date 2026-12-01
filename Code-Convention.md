@@ -1,4 +1,3 @@
-# Code Convention
 
 이 문서는 AI 파트(`travel_ai/`, `tests/`)의 Python 코딩 규칙과 커밋·PR 규칙을 정리합니다.<br/>
 새 코드는 이 규칙과 주변 코드를 따릅니다.
