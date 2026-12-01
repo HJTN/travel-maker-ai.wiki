@@ -23,7 +23,8 @@
 |상수|`UPPER_SNAKE_CASE` (모듈 상단)|`ITEMS_PER_DAY`|
 |모듈 내부용 함수·클래스|`_` 접두사, 공개 함수 **아래에** 배치|`_hydrate_and_check`|
 
-- 모듈은 기능 단위로 나눕니다 (`quiz`, `compare`, `places`, `generator`, `api`, `schemas`, `taxonomy`). 한 파일이 커지기 전에는 미리 쪼개지 않습니다.
+- 모듈은 기능 단위로 나눕니다 (`quiz`, `compare`, `places`, `generator`, `api`, `schemas`, `taxonomy`).
+  - 한 파일이 커지기 전에는 미리 쪼개지 않습니다.
 - 데이터 파일은 `travel_ai/data/`에 두고 `Path(__file__).parent` 기준으로 찾습니다.
 
 ## 3. import
