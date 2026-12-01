@@ -1,4 +1,3 @@
-# Deployment
 
 이 문서는 AI 서버(`travel-maker-ai`)를 Google Cloud Run에 배포하는 절차와 Secret Manager 기반 API 키 관리, BE 호출 권한 설정 기준을 정리합니다.
 
